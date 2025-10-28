@@ -1,0 +1,5 @@
+replicaCount: 1
+image:
+  repository: sg12sib/hello-spring
+  tag: "1.0"
+serverIP: "89.169.182.255"
