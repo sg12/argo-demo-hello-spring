@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}-deployment
 spec:
-  replicas: {{ .Values.replicaCount }}
+  replicas: {{ .Values.replicaCount | default 1 }}
   selector:
     matchLabels:
       app: {{ .Release.Name }}
@@ -11,8 +11,9 @@ spec:
     metadata:
       labels:
         app: {{ .Release.Name }}
-    containers:
-    - name: hello-spring
-      image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default "1.0" }}"  # Двойные кавычки для default
-      ports:
-      - containerPort: 8080
+    spec:
+      containers:
+      - name: hello-spring
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default "1.0" }}"
+        ports:
+        - containerPort: 8080
